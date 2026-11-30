@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const aboutPortraitUrl =
-  `${import.meta.env.BASE_URL}media/portfolio/me.webp`;
+  `${import.meta.env.BASE_URL}media/portfolio/profile-portrait.webp`;
 
 const productCapabilities = [
   {
@@ -60,12 +60,12 @@ const About = ({ keywords = [] }: AboutProps) => {
               <div className="relative aspect-square w-44 shrink-0 overflow-hidden rounded-full border border-white/20 bg-[radial-gradient(circle_at_42%_38%,rgba(255,255,255,0.14),rgba(255,255,255,0.045)_62%,rgba(255,255,255,0.02))] shadow-[0_20px_52px_rgba(0,0,0,0.38)] sm:w-52 lg:w-[17rem]">
                 <img
                   src={aboutPortraitUrl}
-                  alt="발표 중인 이경민"
-                  width={548}
-                  height={548}
+                  alt="이경민 프로필 사진"
+                  width={1500}
+                  height={2100}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full rounded-full object-cover object-center"
+                  className="h-full w-full rounded-full object-cover object-[center_20%]"
                 />
               </div>
             </figure>

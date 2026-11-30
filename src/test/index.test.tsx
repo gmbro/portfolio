@@ -133,14 +133,14 @@ describe("기본 포트폴리오 정보 구조", () => {
       }),
     ).toBeInTheDocument();
     const aboutPortrait = within(about as HTMLElement).getByRole("img", {
-      name: "발표 중인 이경민",
+      name: "이경민 프로필 사진",
     });
     expect(aboutPortrait).toHaveAttribute(
       "src",
-      "/media/portfolio/me.webp",
+      "/media/portfolio/profile-portrait.webp",
     );
-    expect(aboutPortrait).toHaveAttribute("width", "548");
-    expect(aboutPortrait).toHaveAttribute("height", "548");
+    expect(aboutPortrait).toHaveAttribute("width", "1500");
+    expect(aboutPortrait).toHaveAttribute("height", "2100");
     expect(aboutPortrait).toHaveAttribute("loading", "lazy");
     expect(aboutPortrait).toHaveAttribute("decoding", "async");
     expect(aboutPortrait).toHaveClass("object-cover");

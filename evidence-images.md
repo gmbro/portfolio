@@ -207,3 +207,10 @@ visual: {
 ## 2026-10-15 원본 백업 복구
 
 Supabase 프로젝트 일시 중지로 공개 주소가 NXDOMAIN을 반환했다. 대시보드 Storage objects 백업에서 기존에 공개 등록된 이미지 17장과 배경 영상 1개만 추출해 `public/media/portfolio/`에 바이트 변경 없이 저장했다. 위 표의 원본 자료·출처·공개 범위는 유지한다. 현재 코드에서는 `import.meta.env.BASE_URL + media/portfolio/`를 사용하며 이미지·배경 영상은 GitHub Pages에서 함께 제공된다. 데이터베이스 및 회사별 publication은 이전하지 않았다.
+
+## 2026-12-01 About 프로필 사진
+
+- 출처: 사용자가 교체를 요청하며 첨부한 본인 프로필 JPEG(1500×2100px).
+- 공개 파일: `public/media/portfolio/profile-portrait.webp`.
+- 축소·보정 없이 무손실 변환했다. 원본 디코딩 픽셀과 동일함을 비교 검증했고 ICC 색상 프로필을 보존했다. EXIF는 포함하지 않는다.
+- About 원형 프레임에서만 사용하며 표시 위치를 `center 20%`로 조정한다. 원본 이미지 자체는 크롭하지 않는다.
