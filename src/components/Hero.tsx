@@ -42,7 +42,7 @@ const Hero = ({
   showKeywords = true,
 }: HeroProps) => {
   const prefersReducedMotion = useReducedMotion();
-  const headline = content.headline.replace(/\s+/g, " ").trim();
+  const headline = content.headline.replace(/\r\n?/g, "\n").replace(/[^\S\n]+/g, " ").trim();
   const stats = content.stats ?? [];
   const summaryLabels = ["Portfolio", content.roleLabel, content.careerLabel].filter(
     (label): label is string => Boolean(label),
@@ -89,8 +89,8 @@ const Hero = ({
         </motion.ul>
 
         <h1
-          aria-label={headline}
-          className="mt-6 max-w-7xl break-words text-pretty font-display text-[2.125rem] font-extrabold leading-[1.22] tracking-[-0.03em] text-white sm:text-[2.5rem] sm:leading-[1.2] md:mt-8 md:text-[2.75rem] md:leading-[1.18] lg:text-[3.25rem] lg:leading-[1.16] xl:text-[4rem]"
+          aria-label={headline.replace(/\s+/g, " ")}
+          className="mt-6 max-w-7xl whitespace-pre-line break-words text-pretty font-display text-[2.125rem] font-extrabold leading-[1.22] tracking-[-0.03em] text-white sm:text-[2.5rem] sm:leading-[1.2] md:mt-8 md:text-[2.75rem] md:leading-[1.18] lg:text-[3.25rem] lg:leading-[1.16] xl:text-[4rem]"
         >
           {highlightHeadline(headline, content.highlight)}
         </h1>

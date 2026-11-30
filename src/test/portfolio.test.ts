@@ -137,11 +137,11 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(defaultHeroContent).toEqual({
       roleLabel: "AI Product Manager",
       careerLabel: "7 years of experience",
-      headline: "AI를 잘 아는 제너럴리스트입니다.",
-      highlight: ["AI를 잘 아는"],
+      headline: "고객의 문제를 풀다 보니,\n제품을 만들게 됐습니다.",
+      highlight: ["고객의 문제", "제품"],
       subcopy: [
-        "마케터부터 제품 운영, 서비스 기획, 사업개발, PM 등 여러 직군으로 일을 했습니다.",
-        "심지어 사이드 프로젝트로 창업까지 했으며, 많은 실패를 겪고 여전히 원하는 목표로 가기 위해 노력하고 있습니다. 많은 경험들이 모여 지금의 단단한 실력을 만들어주었다고 생각합니다.",
+        "마케팅으로 시작해 제품 운영, 서비스 기획, 사업개발과 PM을 경험했습니다.",
+        "다양한 도메인과 조직에서 제너럴리스트로 여러 역할을 맡으며 많은 실패도 겪었지만, 그 과정에서 문제를 넓게 이해하고 해결하는 실력을 쌓았습니다. 이를 바탕으로 최근에는 AI 서비스를 직접 개발하며, 1인 솔로프리너로 체형교정 브랜드를 운영했습니다.",
       ],
       keywords: ["AI", "Product", "Project", "B2B", "B2C"],
       stats: [
@@ -150,8 +150,8 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
         { value: "13억", label: "매출 기여" },
       ],
     });
-    expect(defaultHeroContent.highlight).toEqual(["AI를 잘 아는"]);
-    expect(defaultHeroContent.headline).not.toContain("\n");
+    expect(defaultHeroContent.highlight).toEqual(["고객의 문제", "제품"]);
+    expect(defaultHeroContent.headline.split("\n")).toHaveLength(2);
     expect(defaultHeroContent.headline).not.toContain("AI 역량");
     expect(defaultHeroContent.ctaLabel).toBeUndefined();
     expect(defaultHeroContent.ctaTarget).toBeUndefined();
