@@ -5925,3 +5925,11 @@ Hero 후보:
 - 390·768·1440px에서 제목이 2행(높이 약 83·104·148px)으로 표시되며 가로 오버플로가 없고 본문·지표·로고가 겹치지 않는다.
 - 테스트 116개, TypeScript, production build, diff check 통과. ESLint 오류 0·기존 경고 7개. 로컬 브라우저 warning/error 0건.
 - 배포 전 판정: 통과. 앞서 사용자가 승인한 main 푸시·배포·실사이트 검증 절차로 같은 포트폴리오의 후속 문구 revision을 반영한다.
+
+#### 배포 후 확인
+
+- 배포 커밋 `25904bb67349b187d90a02546bebcde028ce64c1`.
+- GitHub Actions run `46515037767`: build·deploy success.
+- 실제 기본 주소 `https://archilab.ai.kr/`와 검증 주소 `?release=25904bb`에서 새 제목·두 문단 소개·메타 설명을 확인했다. 운영 JS: `index-BVUK7JXS.js`.
+- 390·768·1440px 제목 줄수 각각 2행, 본문 opacity 1, 문서 가로 오버플로 없음. 로드된 깨진 이미지 0개, 브라우저 warning/error 0건.
+- 최종 판정: 주석 2건 적용·배포·실사이트 검증 완료.
