@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const aboutPortraitUrl =
-  `${import.meta.env.BASE_URL}media/portfolio/me.png`;
+  `${import.meta.env.BASE_URL}media/portfolio/me.webp`;
 
 const productCapabilities = [
   {

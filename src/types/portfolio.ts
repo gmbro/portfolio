@@ -38,10 +38,11 @@ export interface PortfolioPublication {
 export const defaultHeroContent: HeroContent = {
   roleLabel: "AI Product Manager",
   careerLabel: "7 years of experience",
-  headline: "AI 기술을 제품화하고, 운영 성과를 설계합니다.",
-  highlight: ["AI 기술을 제품화", "운영 성과를 설계"],
+  headline: "AI를 잘 아는 제너럴리스트입니다.",
+  highlight: ["AI를 잘 아는"],
   subcopy: [
-    "저는 AI 모델과 기술을 사용자 시나리오·데이터 처리·서비스 아키텍처로 구체화하는 제품 기획자로, STT·TTS·Retrieval 기반 AI 서비스 기획부터 데이터 파이프라인 설계, 제품 통합, 운영 비용 최적화까지 경험했습니다.",
+    "마케터부터 제품 운영, 서비스 기획, 사업개발, PM 등 여러 직군으로 일을 했습니다.",
+    "심지어 사이드 프로젝트로 창업까지 했으며, 많은 실패를 겪고 여전히 원하는 목표로 가기 위해 노력하고 있습니다. 많은 경험들이 모여 지금의 단단한 실력을 만들어주었다고 생각합니다.",
   ],
   keywords: [
     "AI",

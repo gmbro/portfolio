@@ -1,5 +1,12 @@
 # 증거 이미지 등록 가이드
 
+## 2026-12-01 이미지 전송 최적화
+
+- 복구한 PNG 원본 17장은 보존하고, 사이트에서는 같은 경로의 `.webp` 무손실 사본을 표시한다. 확대 보기에도 같은 원본 크기 WebP를 사용한다.
+- `scripts/optimize-portfolio-images.py`는 Pillow의 lossless·exact 모드로 변환하고 크기·RGBA 픽셀 배열을 전부 비교한다. 17장 모두 픽셀 동일성을 통과했다.
+- 표시 이미지 합계: 10,776,638 → 6,954,552 bytes, 35.5% 감소. 이는 파일 크기 합계이며 실제 방문자의 다운로드량·로딩 시간 측정값은 아니다.
+- 재생성: WebP 지원 Pillow를 설치한 Python에서 `python3 scripts/optimize-portfolio-images.py` 실행. 실행 중인 웹앱에는 Pillow가 필요 없다.
+
 프로젝트 이미지는 자동 슬라이드·확대 보기 컴포넌트를 사용한다. PNG를 아래 규격으로 준비한 뒤 `src/data/portfolio.ts`의 해당 프로젝트 `visual.items`에 등록한다. 저장 위치는 저장소의 `public/evidence/` 또는 공개 접근이 가능한 Supabase Storage URL을 동일하게 지원한다.
 
 등록 자료는 항목별 `kind`로 상태를 구분한다.

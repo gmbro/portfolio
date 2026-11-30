@@ -137,10 +137,11 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(defaultHeroContent).toEqual({
       roleLabel: "AI Product Manager",
       careerLabel: "7 years of experience",
-      headline: "AI 기술을 제품화하고, 운영 성과를 설계합니다.",
-      highlight: ["AI 기술을 제품화", "운영 성과를 설계"],
+      headline: "AI를 잘 아는 제너럴리스트입니다.",
+      highlight: ["AI를 잘 아는"],
       subcopy: [
-        "저는 AI 모델과 기술을 사용자 시나리오·데이터 처리·서비스 아키텍처로 구체화하는 제품 기획자로, STT·TTS·Retrieval 기반 AI 서비스 기획부터 데이터 파이프라인 설계, 제품 통합, 운영 비용 최적화까지 경험했습니다.",
+        "마케터부터 제품 운영, 서비스 기획, 사업개발, PM 등 여러 직군으로 일을 했습니다.",
+        "심지어 사이드 프로젝트로 창업까지 했으며, 많은 실패를 겪고 여전히 원하는 목표로 가기 위해 노력하고 있습니다. 많은 경험들이 모여 지금의 단단한 실력을 만들어주었다고 생각합니다.",
       ],
       keywords: ["AI", "Product", "Project", "B2B", "B2C"],
       stats: [
@@ -149,7 +150,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
         { value: "13억", label: "매출 기여" },
       ],
     });
-    expect(defaultHeroContent.highlight).toEqual(["AI 기술을 제품화", "운영 성과를 설계"]);
+    expect(defaultHeroContent.highlight).toEqual(["AI를 잘 아는"]);
     expect(defaultHeroContent.headline).not.toContain("\n");
     expect(defaultHeroContent.headline).not.toContain("AI 역량");
     expect(defaultHeroContent.ctaLabel).toBeUndefined();
@@ -176,7 +177,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       "2017.05–2017.12",
     ]);
     expect(careerExperiences.map((experience) => experience.duration)).toEqual([
-      "3개월",
+      "7개월",
       "1년 6개월",
       "7개월",
       "1년 7개월",
@@ -201,7 +202,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(arkylab).toMatchObject({
       company: "아키랩",
       period: "2026.06–진행 중",
-      duration: "3개월",
+      duration: "7개월",
       description: "바이브코딩으로 헬스케어 AI 서비스를 개발하여 1인 솔로프리너로 체형교정 브랜드를 운영하고 있습니다.",
     });
     expect(flagshipProject).toMatchObject({
@@ -216,7 +217,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(flagshipProject.visual?.items).toEqual([
       expect.objectContaining({
         id: "arky-motion-tracking",
-        src: expect.stringContaining("/arky/1.png"),
+        src: expect.stringContaining("/arky/1.webp"),
         alt: expect.stringContaining("관절 추적선"),
         width: 1600,
         height: 1200,
@@ -224,7 +225,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       }),
       expect.objectContaining({
         id: "arky-product-screens",
-        src: expect.stringContaining("/arky/2.png"),
+        src: expect.stringContaining("/arky/2.webp"),
         alt: expect.stringContaining("모바일 화면 3종"),
         width: 1600,
         height: 1200,
@@ -232,7 +233,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       }),
       expect.objectContaining({
         id: "arky-report-sharing",
-        src: expect.stringContaining("/arky/3.png"),
+        src: expect.stringContaining("/arky/3.webp"),
         alt: expect.stringContaining("수업 기록 공유"),
         width: 1600,
         height: 1200,
@@ -439,7 +440,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(nipa?.visual?.items).toEqual([
       {
         id: "nipa-vision-ai-test-report",
-        src: "/media/portfolio/pratama/1.png",
+        src: "/media/portfolio/pratama/1.webp",
         alt: "정확도·재현율·처리 속도의 시험 결과가 적합으로 표시된 AI 바우처 시험 성적서",
         width: 1600,
         height: 1200,
@@ -447,7 +448,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "nipa-vision-ai-defect-flow",
-        src: "/media/portfolio/pratama/2.png",
+        src: "/media/portfolio/pratama/2.webp",
         alt: "신발 아웃솔 이미지를 AI로 세그멘테이션해 7종 불량 유형을 구분하는 검사 흐름도",
         width: 1600,
         height: 1200,
@@ -455,7 +456,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "nipa-vision-ai-inspector",
-        src: "/media/portfolio/pratama/3.png",
+        src: "/media/portfolio/pratama/3.webp",
         alt: "신발 아웃솔의 결함 위치와 검사 수량을 보여주는 AI 품질 검사 실행 화면",
         width: 1600,
         height: 1200,
@@ -475,7 +476,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(selectstar?.visual?.items).toEqual([
       {
         id: "selectstar-stt-label-studio",
-        src: "/media/portfolio/select/1.png",
+        src: "/media/portfolio/select/1.webp",
         alt: "화자 구간을 나누고 음성을 텍스트로 전사하는 Label Studio 작업 화면",
         width: 1600,
         height: 1200,
@@ -483,7 +484,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "selectstar-stt-segmentation",
-        src: "/media/portfolio/select/2.png",
+        src: "/media/portfolio/select/2.webp",
         alt: "음성 파형의 발화 구간을 분할해 편집하는 온라인 라벨링 작업 화면",
         width: 1600,
         height: 1200,
@@ -491,7 +492,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "selectstar-stt-operation-dashboard",
-        src: "/media/portfolio/select/3.png",
+        src: "/media/portfolio/select/3.webp",
         alt: "전체 완료 작업량과 작업자별 누적 작업량을 보여주는 프로젝트 운영 대시보드",
         width: 1600,
         height: 1200,
@@ -502,7 +503,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(skelter?.visual?.items).toEqual([
       {
         id: "skelter-ai-counselor-launch-article",
-        src: "/media/portfolio/skelter/skel.png",
+        src: "/media/portfolio/skelter/skel.webp",
         alt: "주현영 AI 챗봇 출시를 소개하는 온라인 기사 화면",
         width: 1600,
         height: 1200,
@@ -510,7 +511,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "skelter-ai-counselor-demo",
-        src: "/media/portfolio/skelter/skel2.png",
+        src: "/media/portfolio/skelter/skel2.webp",
         alt: "음성 질문에 답하는 디지털 휴먼 AI 상담사 데모 화면",
         width: 1600,
         height: 1200,
@@ -518,7 +519,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "skelter-ai-counselor-conversation-data",
-        src: "/media/portfolio/skelter/skel3.png",
+        src: "/media/portfolio/skelter/skel3.webp",
         alt: "자기소개·타깃 사용자·정보성 대화 주제로 구성한 AI 상담사 대화 데이터 설계표",
         width: 1600,
         height: 1200,
@@ -537,7 +538,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
     expect(syrup?.visual?.items).toEqual([
       {
         id: "sk-planet-syrup-push-format",
-        src: "/media/portfolio/syrup/1.png",
+        src: "/media/portfolio/syrup/1.webp",
         alt: "시럽월렛 쿠폰 목록과 이미지형·텍스트형 푸시 알림 화면 비교",
         width: 1600,
         height: 1200,
@@ -545,7 +546,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "sk-planet-syrup-push-campaigns",
-        src: "/media/portfolio/syrup/2.png",
+        src: "/media/portfolio/syrup/2.webp",
         alt: "교육·생활 및 뷰티·화장품 분야 시럽월렛 푸시 메시지와 연결 페이지 집행 사례",
         width: 1600,
         height: 1200,
@@ -553,7 +554,7 @@ describe("검증된 기본 포트폴리오 콘텐츠", () => {
       },
       {
         id: "sk-planet-syrup-top-banner-campaigns",
-        src: "/media/portfolio/syrup/3.png",
+        src: "/media/portfolio/syrup/3.webp",
         alt: "주방가전·생활가전·화장품 분야 시럽월렛 TOP 배너와 연결 페이지 집행 사례",
         width: 1600,
         height: 1200,

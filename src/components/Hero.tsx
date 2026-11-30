@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import CountUpValue from "@/components/CountUpValue";
 import { portfolioExperienceLogos } from "@/data/heroLogos";
 import { defaultHeroContent, type HeroContent } from "@/types/portfolio";
 
 export const portfolioHeroBackground =
-  `${import.meta.env.BASE_URL}media/portfolio/background.png`;
+  `${import.meta.env.BASE_URL}media/portfolio/background.webp`;
 
 interface HeroProps {
   content?: HeroContent;
@@ -41,6 +41,7 @@ const Hero = ({
   showExperienceLogos = false,
   showKeywords = true,
 }: HeroProps) => {
+  const prefersReducedMotion = useReducedMotion();
   const headline = content.headline.replace(/\s+/g, " ").trim();
   const stats = content.stats ?? [];
   const summaryLabels = ["Portfolio", content.roleLabel, content.careerLabel].filter(
@@ -72,7 +73,7 @@ const Hero = ({
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center">
         <motion.ul
           aria-label="포트폴리오 요약"
-          initial={{ opacity: 0, y: 12 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
           className="flex max-w-full flex-wrap items-center gap-2"
@@ -96,10 +97,10 @@ const Hero = ({
 
         {content.subcopy.length > 0 && (
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18 }}
-            className="mt-5 max-w-3xl space-y-3 break-words text-pretty font-body text-[0.95rem] leading-7 text-white/70 md:mt-6 md:text-lg md:leading-8"
+            className="mt-5 max-w-3xl space-y-3 break-words text-pretty font-body text-[0.95rem] leading-7 text-white/85 md:mt-6 md:text-lg md:leading-8"
           >
             {content.subcopy.map((line) => (
               <p key={line}>{line}</p>
@@ -109,7 +110,7 @@ const Hero = ({
 
         {showKeywords && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.25 }}
             className="mt-5 flex flex-wrap gap-2 md:mt-6"
@@ -128,7 +129,7 @@ const Hero = ({
 
         {stats.length > 0 && (
           <motion.dl
-            initial={{ opacity: 0, y: 18 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             className={`mt-8 grid w-full gap-2 md:mt-12 md:gap-4 ${
@@ -161,7 +162,7 @@ const Hero = ({
         {showExperienceLogos && (
           <motion.ul
             aria-label="수행 프로젝트 협업사 로고"
-            initial={{ opacity: 0, y: 14 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.5 }}
             className="mt-7 grid w-full max-w-5xl grid-cols-4 items-center gap-x-3 gap-y-5 sm:gap-x-5 md:mt-8 md:gap-x-8 md:gap-y-6"
