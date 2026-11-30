@@ -5892,3 +5892,20 @@ Hero 후보:
 
 - Git commit/push 묶음 실행이 시작 전 자동 승인 검토에서 거부됐다. 이유: 현재 요청에 main 공개 배포 exact action 명시 승인이 없다는 판정.
 - 외부 푸시·배포는 실행하지 않았다. 로컬 검증을 완료한 결과를 커밋으로 준비하고 기존 공개 사이트 배포 승인을 요청한다.
+
+#### 사용자 승인 후 배포 진행
+
+- 사용자가 `main에 푸시해서 배포하고 실제 사이트까지 확인`을 명시적으로 승인했다.
+- 수정 커밋 `a6d911a8ff3b676a502e7d751be675dc12014b86`를 origin/main에 푸시했다.
+- GitHub Actions run `46512232758` 시작. 완료 후 운영 URL을 직접 검증한다.
+
+#### 2026-12-01 실제 사이트 배포 후 검증 완료
+
+- GitHub Actions [run 46512232758](https://github.com/gmbro/portfolio/actions/runs/46512232758): build·deploy 모두 `completed / success`.
+- 실제 URL: `https://archilab.ai.kr/`, 검증 URL: `https://archilab.ai.kr/?release=a6d911a`.
+- 운영 JavaScript: `index-phBjrEEC.js`. 기본 주소 새로고침에서도 동일 자산·새 제목·소개문·아키랩 `7개월` 표시 확인.
+- 390·768·1440px에서 Hero 및 전체 섹션·프로젝트·경력·문의 폼을 순회해 표시·줄바꿈·가로 오버플로 없음 확인.
+- 프로젝트 5개×3장 모두 WebP 로드 및 전환 성공, 원본 너비 1600 유지. 모바일 확대·닫기 정상, 베타 서비스 링크 유지.
+- 공개 WebP 17/17개 HTTP 200·image/webp, SHA-256이 로컬 검증본과 모두 일치. 총 6,954,552 bytes.
+- 브라우저 warning/error 0건, 로드 완료된 깨진 이미지 0개. 검색·공유 설명 최신 소개 반영 확인.
+- 최종 판정: 요청한 주석 3건과 최적화 배포·실서비스 검증 완료.
