@@ -5949,3 +5949,12 @@ Hero 후보:
 - Chrome 390·768·1440px에서 사진 로딩(원본 1500×2100), 머리·얼굴 표시, 주변 문구·프레임 배치 정상. 가로 넘침·로드된 깨진 이미지 없음, 콘솔 warning/error 0건.
 - 테스트 116개/10파일, TypeScript, production build, diff check 통과. ESLint 오류 0·기존 Fast Refresh 경고 7개. 기존 Typebot 번들 크기 안내 유지.
 - 배포 전 판정: 통과. 앞서 승인한 main 푸시·배포·실사이트 확인 절차로 반영한다.
+
+#### 배포 후 실제 사이트 확인
+
+- 커밋 `0ba44897fcb2d971d4c69aa504851eb9e08fd612`, GitHub Actions [run 46519394176](https://github.com/gmbro/portfolio/actions/runs/46519394176) build·deploy success.
+- 기본 주소 `https://archilab.ai.kr/`와 검증 주소 `?release=0ba4489`에서 새 사진 로드 확인. 새로고침 후에도 정상이다.
+- 실제 390·768·1440px에서 원형 프레임·머리·얼굴 표시 정상, 가로 넘침 없음. 원본 naturalWidth/naturalHeight 1500×2100, object-position 50% 20% 확인.
+- 공개 사진 HTTP 200·image/webp·1,683,656 bytes이며 SHA-256이 로컬 무손실 검증본과 일치한다.
+- 로드된 깨진 이미지 0개, 브라우저 warning/error 0건. 최종 화면 저장 완료.
+- 최종 판정: About 사진 교체·고해상도 유지·main 배포·실사이트 확인 완료.
